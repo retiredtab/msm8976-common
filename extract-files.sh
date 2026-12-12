@@ -23,7 +23,7 @@ if [[ ! -d "$MY_DIR" ]]; then MY_DIR="$PWD"; fi
 
 CM_ROOT="$MY_DIR"/../../..
 
-HELPER="$CM_ROOT"/vendor/lineage/build/tools/extract_utils.sh
+HELPER="$CM_ROOT"/tools/extract-utils/extract_utils.sh
 if [ ! -f "$HELPER" ]; then
     echo "Unable to find helper script at $HELPER"
     exit 1
@@ -49,6 +49,28 @@ done
 if [ -z $SRC ]; then
   SRC=adb
 fi
+
+function blob_fixup() {
+    case "${1}" in
+        lib/hw/camera.msm8952.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --add-needed "libshims_camera.so" "${2}"
+            # Keep libcrypto loaded after the JPEG libraries are unloaded
+            "${PATCHELF}" --add-needed "libcrypto.so" "${2}"
+            # Stub out the display.qservice camera launch hint
+            "${SIGSCAN}" -p "2D E9 F0 4F 9F B0 38 4D 0D F1 08 08 81 46 40 46 7D 44 2D 68 8A 46 03 AC" -P "00 20 70 47" -f "${2}"
+            ;;
+        *)
+            return 1
+            ;;
+    esac
+
+    return 0
+}
+
+function blob_fixup_dry() {
+    blob_fixup "$1" ""
+}
 
 if [ -n "$SETUP" ]; then
     # Initialize the helper for common

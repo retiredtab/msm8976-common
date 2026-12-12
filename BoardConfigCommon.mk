@@ -111,8 +111,6 @@ BUILD_BROKEN_USES_BUILD_COPY_HEADERS := true
 
 # Camera
 USE_DEVICE_SPECIFIC_CAMERA := true
-TARGET_PROCESS_SDK_VERSION_OVERRIDE := \
-    /system/bin/cameraserver=23
 TARGET_USES_MEDIA_EXTENSIONS := true
 
 # Charger
@@ -223,12 +221,11 @@ TARGET_USERIMAGES_USE_EXT4 := true
 
 # SELinux
 include device/qcom/sepolicy-legacy/sepolicy.mk
-BOARD_VENDOR_SEPOLICY_DIRS += += $(VENDOR_PATH)/sepolicy
+BOARD_VENDOR_SEPOLICY_DIRS += $(VENDOR_PATH)/sepolicy
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(VENDOR_PATH)/sepolicy/private
 
 # Shims
 TARGET_LD_SHIM_LIBS := \
-    /system/lib/hw/camera.vendor.msm8952.so|libshims_camera.so \
     /system/lib64/libsec-ril.so|libshims_rild_socket.so \
     /system/vendor/lib64/libizat_core.so|libshims_get_process_name.so
 

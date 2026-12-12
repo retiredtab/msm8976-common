@@ -1,0 +1,14 @@
+//
+// Copyright (C) 2017 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libshims_camera",
+    srcs: [
+        "CameraParameters.cpp",
+        "Fence.cpp",
+    ],
+    compile_multilib: "32",
+}
