@@ -35,6 +35,7 @@ vendor.qcom.bluetooth.soc=rome
 
 # Camera
 media.camera.ts.monotonic=1
+persist.camera.HAL3.enabled=1
 
 # Dex2oat threads for faster app installation
 ro.sys.fw.dex2oat_thread_count=4
