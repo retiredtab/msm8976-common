@@ -129,8 +129,6 @@ PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.4-service \
     libshims_camera
 
-PRODUCT_NO_CAMERA := true
-
 # Configstore
 PRODUCT_PACKAGES += \
     disable_configstore
